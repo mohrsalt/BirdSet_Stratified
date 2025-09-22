@@ -12,5 +12,5 @@ class PretrainInfoConfig:
 
     hf_path: str = "DBD-research-group/BirdSet"
     hf_name: str = "HSN"
-    hf_pretrain_name: str | None = None
+    hf_pretrain_name= None
     valid_test_only: bool = False

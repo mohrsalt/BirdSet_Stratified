@@ -6,7 +6,7 @@ class Resizer:
     def __init__(
         self,
         db_scale: bool = False,
-        target_height: int | None = None,
+        target_height= None,
         target_width: int = 1024,
     ) -> None:
         """

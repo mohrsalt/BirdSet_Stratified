@@ -137,7 +137,7 @@ class BirdSetDataModule(BaseDataModuleHF):
         elif self.dataset_config.task == "multilabel":
             # pick only train and test_5s dataset
             dataset = DatasetDict(
-                {split: dataset[split] for split in ["train", "test_5s"]}
+                {split: dataset[split] for split in ["train"]}
             )
 
             log.info(">> Mapping train data.")
@@ -162,7 +162,7 @@ class BirdSetDataModule(BaseDataModuleHF):
                 )
 
             log.info(">> One-hot-encode classes")
-            for split in ["train", "test_5s"]:
+            for split in ["train"]:
                 dataset[split] = dataset[split].map(
                     self._classes_one_hot,
                     batched=True,
@@ -180,8 +180,8 @@ class BirdSetDataModule(BaseDataModuleHF):
                     (dataset["train"]["ebird_code"])
                 )
 
-            dataset_test = dataset.pop("test_5s")
-            dataset["test"] = dataset_test
+            
+            
         else:
             raise f"{self.dataset_config.task=} is not supported, choose (multilabel, multiclass)"
 

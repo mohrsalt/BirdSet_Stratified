@@ -136,7 +136,7 @@ class BaseDataModuleHF(L.LightningDataModule):
 
         return dataset
 
-    def _save_dataset_to_disk(self, dataset: Dataset | DatasetDict):
+    def _save_dataset_to_disk(self, dataset):
         """
         Saves the dataset to disk.
 
@@ -172,7 +172,7 @@ class BaseDataModuleHF(L.LightningDataModule):
             log.info(f"Saving to disk: {self.disk_save_path}")
             dataset.save_to_disk(self.disk_save_path)
 
-    def _ensure_train_test_splits(self, dataset: Dataset | DatasetDict) -> DatasetDict:
+    def _ensure_train_test_splits(self, dataset) -> DatasetDict:
         if isinstance(dataset, Dataset):
             split_1 = dataset.train_test_split(
                 self.dataset_config.val_split,
@@ -189,7 +189,7 @@ class BaseDataModuleHF(L.LightningDataModule):
                 dataset = dataset[list(dataset.keys())[0]]
                 return self._ensure_train_test_splits(dataset)
 
-    def _create_splits(self, dataset: DatasetDict | Dataset) -> DatasetDict:
+    def _create_splits(self, dataset) -> DatasetDict:
         """
         Creates train, validation, and test splits for the dataset.
 
@@ -276,10 +276,10 @@ class BaseDataModuleHF(L.LightningDataModule):
 
         dataset = load_dataset(**dataset_args)
 
-        if isinstance(dataset, IterableDataset | IterableDatasetDict):
+        if isinstance(dataset, IterableDataset) or isinstance(dataset, IterableDatasetDict):
             log.error("Iterable datasets not supported yet.")
             return
-        assert isinstance(dataset, DatasetDict | Dataset)
+        assert isinstance(dataset, DatasetDict) or isinstance(dataset,Dataset)
         dataset = self._ensure_train_test_splits(dataset)
 
         if self.dataset_config.subset:

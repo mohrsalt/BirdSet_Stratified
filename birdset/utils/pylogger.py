@@ -28,7 +28,7 @@ def get_pylogger(name=__name__):
 class TBLogger(loggers.TensorBoardLogger):
     @rank_zero_only
     def log_hyperparams(
-        self, params: Dict[str, any], metrics: Dict[str, any] | None = None
+        self, params= None
     ):
         if isinstance(params, dict):
             try:

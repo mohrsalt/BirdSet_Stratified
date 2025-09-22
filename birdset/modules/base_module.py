@@ -19,7 +19,7 @@ from birdset.configs import (
 )
 
 
-def get_num_gpu(num_gpus: Union[int | str | List[int]]) -> int:
+def get_num_gpu(num_gpus) -> int:
     """
     Returns the number of GPU`s infered from lightnings trainer devices argument.
     https://lightning.ai/docs/pytorch/stable/api/lightning.pytorch.trainer.trainer.Trainer.html#lightning.pytorch.trainer.trainer.Trainer
@@ -70,9 +70,7 @@ class BaseModule(L.LightningModule):
             weight_decay=0.01,
         ),
         lr_scheduler: Optional[LRSchedulerConfig] = LRSchedulerConfig(),
-        metrics: (
-            MulticlassMetricsConfig | MultilabelMetricsConfig
-        ) = MulticlassMetricsConfig(),
+        metrics = MulticlassMetricsConfig(),
         logging_params: LoggingParamsConfig = LoggingParamsConfig(),
         num_epochs: int = 50,
         len_trainset: int = 13878,  # set to property from datamodule

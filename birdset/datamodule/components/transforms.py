@@ -44,20 +44,20 @@ class PreprocessingConfig:
 
     def __init__(
         self,
-        spectrogram_conversion: Spectrogram | None = Spectrogram(
+        spectrogram_conversion= Spectrogram(
             n_fft=1024,
             hop_length=320,
             power=2.0,
         ),
-        resizer: Resizer | None = Resizer(
+        resizer = Resizer(
             db_scale=True,  # manually adjusted!! False when not using it
         ),
-        melscale_conversion: MelScale | None = MelScale(
+        melscale_conversion= MelScale(
             n_mels=128,
             sample_rate=32000,
             n_stft=513,  # n_fft//2+1!!! how to include in code
         ),
-        dbscale_conversion: PowerToDB | None = PowerToDB(),
+        dbscale_conversion= PowerToDB(),
         normalize_spectrogram=True,
         normalize_waveform=None,
         mean=-4.268,  # calculated on AudioSet
@@ -90,8 +90,8 @@ class BaseTransforms:
         task: Literal["multiclass", "multilabel"] = "multiclass",
         sample_rate: int = 32000,
         max_length: int = 5,
-        decoding: EventDecoding | None = None,
-        feature_extractor: DefaultFeatureExtractor | None = None,
+        decoding= None,
+        feature_extractor= None,
     ) -> None:
         self.mode = "train"
         self.task = task
@@ -231,11 +231,11 @@ class BirdSetTransformsWrapper(BaseTransforms):
         waveform_augmentations: DictConfig = DictConfig(
             {}
         ),  # TODO: typing is wrong, can also be List of Augmentations
-        decoding: EventDecoding | None = None,
+        decoding= None,
         feature_extractor: DefaultFeatureExtractor = DefaultFeatureExtractor(),
         max_length: int = 5,
-        nocall_sampler: NoCallMixer | None = None,
-        preprocessing: PreprocessingConfig | None = PreprocessingConfig(),
+        nocall_sampler= None,
+        preprocessing= PreprocessingConfig(),
     ):
         super().__init__(task, sample_rate, max_length, decoding, feature_extractor)
 
@@ -487,8 +487,8 @@ class EmbeddingTransforms(BaseTransforms):
         task: Literal["multiclass", "multilabel"] = "multiclass",
         sample_rate: int = 3200,
         max_length: int = 5,
-        decoding: EventDecoding | None = None,
-        feature_extractor: DefaultFeatureExtractor | None = None,
+        decoding= None,
+        feature_extractor= None,
     ) -> None:
         super().__init__(task, sample_rate, max_length, decoding, feature_extractor)
 
